@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pakistan Zindabad — Yom-e-Azadi</title>
+<meta name="description" content="Celebrating 14 August 1947 — Pakistan's Independence Day. A brutalist tribute to Yom-e-Azadi." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'pk-green': '#01411C',
+          'pk-green-bright': '#006400',
+          'pk-neon': '#00e05e',
+          'pk-white': '#fdfdf8',
+          'pk-black': '#0a0a0a',
+          'pk-gold': '#ffd400',
+          'pk-red': '#ff2d2d',
+        },
+        fontFamily: {
+          display: ['Anton', 'sans-serif'],
+          bebas: ['Bebas Neue', 'sans-serif'],
+          archivo: ['Archivo Black', 'sans-serif'],
+          mono: ['Space Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --pk-green: #01411C;
+    --pk-green-bright: #006400;
+    --pk-neon: #00e05e;
+    --pk-white: #fdfdf8;
+    --pk-black: #0a0a0a;
+    --pk-gold: #ffd400;
+    --pk-red: #ff2d2d;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--pk-white);
+    color: var(--pk-black);
+    font-family: "Space Mono", monospace;
+    overflow-x: hidden;
+  }
+
+  /* ---- Brutalist helpers ---- */
+  .brutal-border { border: 4px solid var(--pk-black); }
+  .brutal-border-thick { border: 6px solid var(--pk-black); }
+  .brutal-shadow { box-shadow: 8px 8px 0 0 var(--pk-black); }
+  .brutal-shadow-sm { box-shadow: 5px 5px 0 0 var(--pk-black); }
+  .brutal-shadow-green { box-shadow: 8px 8px 0 0 var(--pk-green); }
+  .brutal-shadow-gold { box-shadow: 8px 8px 0 0 var(--pk-gold); }
+  .brutal-shadow-white { box-shadow: 8px 8px 0 0 var(--pk-white); }
+
+  .brutal-press { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .brutal-press:hover { transform: translate(4px, 4px); box-shadow: 3px 3px 0 0 var(--pk-black) !important; }
+  .brutal-press:active { transform: translate(8px, 8px); box-shadow: 0 0 0 0 var(--pk-black) !important; }
+
+  /* Noise texture overlay */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Marquee */
+  .marquee-track { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+  .marquee-track-slow { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee-track-reverse { display: flex; width: max-content; animation: marquee-reverse 28s linear infinite; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.6; transform: scale(0.85) rotate(15deg); }
+  }
+  .twinkle { animation: twinkle 2.4s ease-in-out infinite; display: inline-block; }
+
+  @keyframes wave { 0%, 100% { transform: skewY(-2deg); } 50% { transform: skewY(2deg); } }
+  .wave { animation: wave 3.5s ease-in-out infinite; }
+
+  /* Glitch text */
+  .glitch { position: relative; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    clip-path: inset(0 0 0 0);
+  }
+  .glitch::before { color: var(--pk-red); animation: glitch-anim-1 2.5s infinite linear alternate-reverse; }
+  .glitch::after { color: var(--pk-green-bright); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
+  @keyframes glitch-anim-1 {
+    0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px,-1px); }
+    20% { clip-path: inset(60% 0 5% 0); transform: translate(2px,1px); }
+    40% { clip-path: inset(20% 0 60% 0); transform: translate(-2px,1px); }
+    60% { clip-path: inset(80% 0 2% 0); transform: translate(2px,-1px); }
+    80% { clip-path: inset(40% 0 40% 0); transform: translate(-1px,2px); }
+    100% { clip-path: inset(5% 0 85% 0); transform: translate(1px,-2px); }
+  }
+  @keyframes glitch-anim-2 {
+    0% { clip-path: inset(70% 0 10% 0); transform: translate(2px,1px); }
+    20% { clip-path: inset(15% 0 70% 0); transform: translate(-2px,-1px); }
+    40% { clip-path: inset(50% 0 30% 0); transform: translate(2px,-1px); }
+    60% { clip-path: inset(5% 0 90% 0); transform: translate(-2px,1px); }
+    80% { clip-path: inset(35% 0 45% 0); transform: translate(1px,-1px); }
+    100% { clip-path: inset(65% 0 15% 0); transform: translate(-1px,2px); }
+  }
+
+  /* Diagonal stripes background */
+  .stripes-green {
+    background-image: repeating-linear-gradient(45deg, var(--pk-green) 0px, var(--pk-green) 14px, #012c14 14px, #012c14 28px);
+  }
+  .stripes-halftone {
+    background-image: radial-gradient(circle, var(--pk-black) 1.6px, transparent 1.6px);
+    background-size: 12px 12px;
+  }
+  .checker {
+    background-image: linear-gradient(45deg, #000 25%, transparent 25%),
+      linear-gradient(-45deg, #000 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #000 75%),
+      linear-gradient(-45deg, transparent 75%, #000 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+
+  ::selection { background: var(--pk-gold); color: var(--pk-black); }
+
+  ::-webkit-scrollbar { width: 14px; }
+  ::-webkit-scrollbar-track { background: var(--pk-white); border-left: 4px solid black; }
+  ::-webkit-scrollbar-thumb { background: var(--pk-green); border: 3px solid black; }
+</style>
+</head>
+
+<body class="bg-pk-white text-black">
+<div class="noise-overlay"></div>
+
+<!-- Top Marquee -->
+<div class="w-full overflow-hidden border-y-4 border-black bg-pk-green text-white py-3">
+  <div class="marquee-track" id="marquee-top"></div>
+</div>
+
+<!-- Hero -->
+<section class="relative border-b-8 border-black bg-pk-white overflow-hidden">
+  <div class="absolute inset-0 opacity-25">
+    <img src="images/hero-flag.jpg" alt="" class="w-full h-full object-cover" />
+  </div>
+  <div class="absolute inset-0 stripes-halftone opacity-10"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-20">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-4 border-black bg-white px-4 py-3 brutal-shadow-sm">
+      <div class="flex items-center gap-2 font-bebas text-xl tracking-widest">
+        <span class="text-2xl twinkle">★</span> ISLAMIC REPUBLIC OF PAKISTAN
+      </div>
+      <div class="font-display text-sm sm:text-base bg-pk-green text-white px-3 py-1 border-2 border-black">
+        14 AUGUST 1947
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col items-center text-center">
+      <p class="font-bebas text-xl sm:text-2xl tracking-[0.5em] uppercase mb-4 bg-black text-white px-4 py-1">
+        Yom-e-Azadi Mubarak
+      </p>
+      <h1 data-text="PAKISTAN" class="glitch font-display uppercase text-[18vw] sm:text-[14vw] md:text-[11rem] leading-[0.85] tracking-tight text-black">
+        PAKISTAN
+      </h1>
+      <h2 class="font-display uppercase text-[12vw] sm:text-[9vw] md:text-[7rem] leading-[0.85] tracking-tight text-pk-green mt-1">
+        ZINDABAD!!
+      </h2>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <span class="brutal-border bg-pk-gold px-5 py-2 font-archivo text-sm sm:text-base uppercase rotate-[-2deg] brutal-shadow-sm">
+          78 Saal Azadi
+        </span>
+        <span class="brutal-border bg-pk-red text-white px-5 py-2 font-archivo text-sm sm:text-base uppercase rotate-[2deg] brutal-shadow-sm">
+          Unity · Faith · Discipline
+        </span>
+        <span class="brutal-border bg-white px-5 py-2 font-archivo text-sm sm:text-base uppercase rotate-[-1deg] brutal-shadow-sm">
+          Sabz Hilali Parcham 🌙
+        </span>
+      </div>
+
+      <p class="max-w-2xl mt-10 font-mono text-base sm:text-lg leading-relaxed border-t-4 border-b-4 border-black py-4">
+        On this day, a nation rose from the dreams of millions — carved with faith, unbreakable
+        resolve, and the sacrifice of countless heroes. Raise the flag. Raise your voice.
+        <span class="font-bold"> This land is ours. This freedom is ours.</span>
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-5 justify-center">
+        <a href="#pledge" class="brutal-border bg-black text-white font-display uppercase tracking-wide text-lg px-8 py-4 brutal-shadow brutal-press">
+          Take The Pledge
+        </a>
+        <a href="#history" class="brutal-border bg-pk-green text-white font-display uppercase tracking-wide text-lg px-8 py-4 brutal-shadow brutal-press">
+          Our Struggle
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Countdown -->
+<section class="border-b-8 border-black bg-white py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="flex flex-col items-center gap-8">
+      <p class="font-bebas text-2xl md:text-3xl tracking-[0.3em] uppercase text-center" id="countdown-title">
+        Countdown to Yom-e-Azadi
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6" id="countdown-blocks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="border-b-8 border-black bg-black py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="brutal-border brutal-shadow-white bg-pk-green text-white rotate-[-2deg] p-6 text-center hover:rotate-0 transition-transform">
+      <div class="font-display text-4xl sm:text-5xl">1947</div>
+      <div class="font-bebas tracking-widest uppercase mt-2 text-sm sm:text-base">Year of Freedom</div>
+    </div>
+    <div class="brutal-border brutal-shadow-white bg-pk-gold text-black rotate-[2deg] p-6 text-center hover:rotate-0 transition-transform">
+      <div class="font-display text-4xl sm:text-5xl">78th</div>
+      <div class="font-bebas tracking-widest uppercase mt-2 text-sm sm:text-base">Independence Day</div>
+    </div>
+    <div class="brutal-border brutal-shadow-white bg-pk-red text-white rotate-[-1deg] p-6 text-center hover:rotate-0 transition-transform">
+      <div class="font-display text-4xl sm:text-5xl">220M+</div>
+      <div class="font-bebas tracking-widest uppercase mt-2 text-sm sm:text-base">Proud Pakistanis</div>
+    </div>
+    <div class="brutal-border brutal-shadow-white bg-white text-black rotate-[1deg] p-6 text-center hover:rotate-0 transition-transform">
+      <div class="font-display text-4xl sm:text-5xl">#1</div>
+      <div class="font-bebas tracking-widest uppercase mt-2 text-sm sm:text-base">In Our Hearts</div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section id="history" class="border-b-8 border-black bg-pk-white py-20 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-8">
+    <h2 class="font-display text-4xl sm:text-6xl uppercase text-center mb-4">
+      The Road To <span class="text-pk-green">Azadi</span>
+    </h2>
+    <p class="text-center font-mono max-w-xl mx-auto mb-16">
+      A journey written in sacrifice, courage, and unshakable belief in a dream.
+    </p>
+
+    <div class="relative border-l-4 sm:border-l-8 border-black ml-4 sm:ml-8" id="timeline-list"></div>
+  </div>
+</section>
+
+<!-- Bottom marquee -->
+<div class="w-full overflow-hidden border-y-4 border-black bg-pk-gold text-black py-3">
+  <div class="marquee-track-reverse" id="marquee-bottom"></div>
+</div>
+
+<!-- Quotes -->
+<section class="border-b-8 border-black bg-pk-green py-20 relative overflow-hidden">
+  <div class="absolute inset-0 stripes-halftone opacity-10"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-8">
+    <h2 class="font-display text-4xl sm:text-6xl uppercase text-center text-white mb-14">
+      Words That Built A Nation
+    </h2>
+    <div class="grid md:grid-cols-2 gap-8" id="quotes-list"></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="border-b-8 border-black bg-pk-white py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8">
+    <h2 class="font-display text-4xl sm:text-6xl uppercase text-center mb-4">
+      Symbols Of <span class="text-pk-red">Pride</span>
+    </h2>
+    <p class="text-center font-mono max-w-xl mx-auto mb-16">
+      Monuments and moments that carry the spirit of a free nation.
+    </p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8">
+      <figure class="brutal-border-thick brutal-shadow bg-white p-3 rotate-[-3deg] hover:rotate-0 hover:scale-105 transition-transform duration-300">
+        <div class="overflow-hidden border-2 border-black aspect-[4/5]">
+          <img src="images/minar.jpg" alt="Minar-e-Pakistan" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="font-bebas text-center uppercase tracking-widest mt-3 text-lg">Minar-e-Pakistan</figcaption>
+      </figure>
+      <figure class="brutal-border-thick brutal-shadow bg-white p-3 rotate-[2deg] hover:rotate-0 hover:scale-105 transition-transform duration-300">
+        <div class="overflow-hidden border-2 border-black aspect-[4/5]">
+          <img src="images/badshahi.jpg" alt="Badshahi Mosque" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="font-bebas text-center uppercase tracking-widest mt-3 text-lg">Badshahi Mosque</figcaption>
+      </figure>
+      <figure class="brutal-border-thick brutal-shadow bg-white p-3 rotate-[-2deg] hover:rotate-0 hover:scale-105 transition-transform duration-300">
+        <div class="overflow-hidden border-2 border-black aspect-[4/5]">
+          <img src="images/crowd.jpg" alt="Jashn-e-Azadi" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="font-bebas text-center uppercase tracking-widest mt-3 text-lg">Jashn-e-Azadi</figcaption>
+      </figure>
+      <figure class="brutal-border-thick brutal-shadow bg-white p-3 rotate-[3deg] hover:rotate-0 hover:scale-105 transition-transform duration-300">
+        <div class="overflow-hidden border-2 border-black aspect-[4/5]">
+          <img src="images/hero-flag.jpg" alt="Sabz Hilali Parcham" class="w-full h-full object-cover" />
+        </div>
+        <figcaption class="font-bebas text-center uppercase tracking-widest mt-3 text-lg">Sabz Hilali Parcham</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Anthem -->
+<section class="border-b-8 border-black bg-pk-white py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center">
+    <h2 class="font-display text-4xl sm:text-6xl uppercase mb-4">Qaumi Taranah</h2>
+    <p class="font-mono mb-12">Our National Anthem — sung with pride, felt with heart.</p>
+
+    <div class="brutal-border-thick brutal-shadow-green bg-pk-green text-white p-8 sm:p-12 space-y-6">
+      <div class="border-b-2 border-white/30 pb-4">
+        <p class="font-display text-2xl sm:text-3xl" dir="rtl">پاک سرزمین شاد باد</p>
+        <p class="font-mono text-sm sm:text-base text-white/80 mt-1 uppercase tracking-wide">Blessed be the sacred land</p>
+      </div>
+      <div class="border-b-2 border-white/30 pb-4">
+        <p class="font-display text-2xl sm:text-3xl" dir="rtl">کشورِ حسین شاد باد</p>
+        <p class="font-mono text-sm sm:text-base text-white/80 mt-1 uppercase tracking-wide">Happy be the bounteous realm</p>
+      </div>
+      <div class="border-b-2 border-white/30 pb-4">
+        <p class="font-display text-2xl sm:text-3xl" dir="rtl">تو نشانِ عزمِ عالی شان</p>
+        <p class="font-mono text-sm sm:text-base text-white/80 mt-1 uppercase tracking-wide">Thou symbol of high resolve</p>
+      </div>
+      <div class="pb-0">
+        <p class="font-display text-2xl sm:text-3xl" dir="rtl">ارضِ پاکستان!</p>
+        <p class="font-mono text-sm sm:text-base text-white/80 mt-1 uppercase tracking-wide">Land of Pakistan!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pledge -->
+<section id="pledge" class="border-b-8 border-black bg-black py-20 relative overflow-hidden">
+  <div class="absolute inset-0 checker opacity-5"></div>
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-8 text-center">
+    <h2 class="font-display text-4xl sm:text-6xl uppercase text-white mb-4">
+      Sign The <span class="text-pk-gold">Pledge</span>
+    </h2>
+    <p class="text-white/80 font-mono mb-10">
+      Add your name to the wall of proud Pakistanis this Independence Day.
+    </p>
+
+    <form id="pledge-form" class="flex flex-col sm:flex-row gap-4 justify-center items-stretch">
+      <input
+        id="pledge-name"
+        placeholder="TYPE YOUR NAME HERE"
+        class="brutal-border bg-white px-5 py-4 font-archivo uppercase text-black flex-1 max-w-md outline-none focus:bg-pk-gold"
+      />
+      <button type="submit" class="brutal-border bg-pk-green text-white font-display uppercase px-8 py-4 brutal-shadow-white brutal-press">
+        I Pledge
+      </button>
+    </form>
+
+    <div id="pledge-certificate" class="hidden brutal-border-thick bg-white p-8 sm:p-10 max-w-xl mx-auto brutal-shadow-gold relative">
+      <div class="absolute -top-5 -right-5 bg-pk-red text-white font-bebas px-4 py-2 border-4 border-black rotate-6 text-sm">
+        CERTIFIED!
+      </div>
+      <p class="font-bebas tracking-[0.3em] uppercase text-pk-green">Certificate of Patriotism</p>
+      <h3 id="pledge-name-display" class="font-display text-3xl sm:text-4xl mt-4 uppercase break-words"></h3>
+      <p class="font-mono mt-4 text-sm sm:text-base">
+        hereby pledges unwavering love, loyalty, and service to the Islamic Republic of Pakistan,
+        today and always. Pakistan Zindabad!
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3 text-3xl">
+        🇵🇰 <span class="twinkle">★</span> 🇵🇰
+      </div>
+      <button id="pledge-again" class="mt-6 font-bebas underline uppercase tracking-widest text-sm text-black/60 hover:text-black">
+        Sign again
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Third marquee -->
+<div class="w-full overflow-hidden border-y-4 border-black bg-pk-red text-white py-3">
+  <div class="marquee-track-slow" id="marquee-third"></div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-black text-white pt-16 pb-8 relative overflow-hidden">
+  <div class="absolute inset-0 stripes-halftone opacity-5"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-8">
+    <div class="text-center mb-14">
+      <h2 class="font-display text-4xl sm:text-6xl uppercase leading-none">
+        Long Live <span class="text-pk-neon">Pakistan</span>
+      </h2>
+      <p class="font-mono mt-4 max-w-xl mx-auto text-white/70">
+        From the mountains of Gilgit to the shores of Karachi — one flag, one faith, one destiny.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6 mb-14">
+      <div class="brutal-border bg-pk-green p-6 text-center brutal-shadow-white">
+        <p class="font-display text-2xl">UNITY</p>
+        <p class="font-mono text-xs mt-2 text-white/80">اتحاد</p>
+      </div>
+      <div class="brutal-border bg-pk-gold text-black p-6 text-center brutal-shadow-white">
+        <p class="font-display text-2xl">FAITH</p>
+        <p class="font-mono text-xs mt-2">ایمان</p>
+      </div>
+      <div class="brutal-border bg-pk-red p-6 text-center brutal-shadow-white">
+        <p class="font-display text-2xl">DISCIPLINE</p>
+        <p class="font-mono text-xs mt-2 text-white/80">نظم</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t-4 border-white/20 pt-8 font-mono text-sm text-white/60">
+      <p>Made with 💚 for the Land of the Pure — Yom-e-Azadi 14 August</p>
+      <p class="flex items-center gap-2">
+        Pakistan Zindabad <span class="twinkle">★</span> Pakistan Paindabad
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Marquee content ----
+  const topMarquee = ["14 AUGUST 1947", "YOM-E-AZADI MUBARAK", "PAKISTAN ZINDABAD", "78 SAAL AZADI", "SABZ HILALI PARCHAM"];
+  const bottomMarquee = ["QUAID-E-AZAM MUHAMMAD ALI JINNAH", "ALLAMA MUHAMMAD IQBAL", "PAK SARZAMEEN SHAD BAD", "AZAD RAHEIN GE HUM SADA", "MERA PAKISTAN"];
+
+  function renderMarquee(elId, items) {
+    const el = document.getElementById(elId);
+    const chunk = items.map(item =>
+      `<span class="flex items-center gap-6 px-6 whitespace-nowrap">
+        <span class="font-display text-xl md:text-2xl tracking-wide uppercase">${item}</span>
+        <span class="text-2xl">★</span>
+      </span>`
+    ).join("");
+    el.innerHTML = chunk + chunk;
+  }
+  renderMarquee("marquee-top", topMarquee);
+  renderMarquee("marquee-bottom", bottomMarquee);
+  renderMarquee("marquee-third", topMarquee);
+
+  // ---- Countdown ----
+  function getTimeLeft() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 7, 14, 0, 0, 0);
+    if (target.getTime() < now.getTime()) {
+      target = new Date(year + 1, 7, 14, 0, 0, 0);
+    }
+    const diff = target.getTime() - now.getTime();
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    return { days, hours, minutes, seconds, year: target.getFullYear() };
+  }
+
+  function pad(v) { return String(v).padStart(2, "0"); }
+
+  function renderCountdown() {
+    const t = getTimeLeft();
+    document.getElementById("countdown-title").textContent = `Countdown to ${t.year} — Yom-e-Azadi`;
+    const blocks = [
+      { value: t.days, label: "Days" },
+      { value: t.hours, label: "Hours" },
+      { value: t.minutes, label: "Mins" },
+      { value: t.seconds, label: "Secs" },
+    ];
+    document.getElementById("countdown-blocks").innerHTML = blocks.map(b => `
+      <div class="flex flex-col items-center">
+        <div class="brutal-border-thick brutal-shadow bg-white text-black w-20 sm:w-28 md:w-36 h-20 sm:h-28 md:h-36 flex items-center justify-center">
+          <span class="font-display text-4xl sm:text-5xl md:text-6xl tabular-nums">${pad(b.value)}</span>
+        </div>
+        <span class="mt-3 font-bebas text-lg sm:text-xl tracking-[0.2em] uppercase">${b.label}</span>
+      </div>
+    `).join("");
+  }
+  renderCountdown();
+  setInterval(renderCountdown, 1000);
+
+  // ---- Timeline ----
+  const events = [
+    { year: "1857", title: "War of Independence", text: "The first spark against colonial rule ignites across the subcontinent." },
+    { year: "1930", title: "Allama Iqbal's Vision", text: "The poet-philosopher presents the idea of a separate Muslim homeland." },
+    { year: "1940", title: "Lahore Resolution", text: "The demand for an independent state is formally passed on 23rd March." },
+    { year: "1947", title: "14th August — Azadi!", text: "Pakistan is born. Quaid-e-Azam Muhammad Ali Jinnah leads a new nation into freedom." },
+    { year: "Today", title: "78 Years Strong", text: "A resilient nation of dreamers, fighters, and believers marches forward." },
+  ];
+  document.getElementById("timeline-list").innerHTML = events.map(e => `
+    <div class="relative pl-8 sm:pl-14 pb-14 last:pb-0">
+      <span class="absolute -left-[14px] sm:-left-[22px] top-0 w-6 h-6 sm:w-9 sm:h-9 bg-pk-gold brutal-border rounded-full"></span>
+      <div class="brutal-border brutal-shadow bg-white p-5 sm:p-6 max-w-xl hover:-translate-y-1 hover:brutal-shadow-green transition-all">
+        <span class="font-display text-2xl sm:text-3xl text-pk-red">${e.year}</span>
+        <h3 class="font-archivo text-lg sm:text-xl uppercase mt-1">${e.title}</h3>
+        <p class="font-mono text-sm sm:text-base mt-2">${e.text}</p>
+      </div>
+    </div>
+  `).join("");
+
+  // ---- Quotes ----
+  const quotes = [
+    { text: "Faith, Discipline and Selfless devotion to duty.", author: "Quaid-e-Azam Muhammad Ali Jinnah" },
+    { text: "Pakistan ka matlab kya — La ilaha illallah.", author: "Slogan of the Movement" },
+    { text: "Khudi ko kar buland itna, ke har taqdeer se pehle, khuda bande se khud pooche, bata teri raza kya hai.", author: "Allama Muhammad Iqbal" },
+    { text: "We are all citizens and equal citizens of one state.", author: "Quaid-e-Azam Muhammad Ali Jinnah" },
+    { text: "Think 100 times before you take a decision, but once that decision is taken, stand by it as one man.", author: "Quaid-e-Azam Muhammad Ali Jinnah" },
+  ];
+  document.getElementById("quotes-list").innerHTML = quotes.map((q, i) => `
+    <blockquote class="brutal-border bg-white p-6 sm:p-8 brutal-shadow-white relative ${i % 2 === 0 ? "md:translate-y-4" : ""} ${i === quotes.length - 1 ? "md:col-span-2 md:mx-auto md:max-w-xl" : ""}">
+      <span class="absolute -top-6 -left-2 text-7xl font-display text-pk-gold">"</span>
+      <p class="font-archivo text-lg sm:text-xl leading-snug mt-4">${q.text}</p>
+      <footer class="mt-4 font-bebas tracking-widest uppercase text-pk-green text-sm sm:text-base">— ${q.author}</footer>
+    </blockquote>
+  `).join("");
+
+  // ---- Pledge form ----
+  const pledgeForm = document.getElementById("pledge-form");
+  const pledgeNameInput = document.getElementById("pledge-name");
+  const pledgeCertificate = document.getElementById("pledge-certificate");
+  const pledgeNameDisplay = document.getElementById("pledge-name-display");
+  const pledgeAgainBtn = document.getElementById("pledge-again");
+
+  pledgeForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = pledgeNameInput.value.trim();
+    if (name) {
+      pledgeNameDisplay.textContent = name;
+      pledgeForm.classList.add("hidden");
+      pledgeCertificate.classList.remove("hidden");
+    }
+  });
+
+  pledgeAgainBtn.addEventListener("click", () => {
+    pledgeNameInput.value = "";
+    pledgeCertificate.classList.add("hidden");
+    pledgeForm.classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
